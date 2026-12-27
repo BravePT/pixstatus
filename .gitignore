@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-demo/
+*.log
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+# Your own addresses stay on your machine.
+my-homelab/*
+!my-homelab/README.md
+homelab.json

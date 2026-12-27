@@ -1,0 +1,16 @@
+services:
+  pixstatus:
+    build: .
+    image: pixstatus:local
+    container_name: pixstatus
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    volumes:
+      # Without homelab.json in this folder, the demo runs.
+      - ./my-homelab:/homelab:ro
+    mem_limit: 256m
+    cpus: 0.5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

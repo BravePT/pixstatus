@@ -1,0 +1,106 @@
+{
+  "configVersion": 1,
+  "app": {
+    "name": "Example Infrastructure",
+    "statusText": "Systems awareness wall",
+    "timezone": "UTC",
+    "refreshIntervalSeconds": 30
+  },
+  "theme": {
+    "mode": "auto",
+    "scene": "harbor"
+  },
+  "labels": {
+    "mainBuilding": "Platform",
+    "secondaryBuilding": "Storage",
+    "portName": "Infrastructure Harbor",
+    "networkRoad": "Network",
+    "gateway": "Gateway"
+  },
+  "network": {
+    "status": "online",
+    "downloadMbps": 240,
+    "uploadMbps": 80,
+    "downloadCapacityMbps": 1000,
+    "uploadCapacityMbps": 200,
+    "trafficLevel": "normal",
+    "impact": "Network traffic is moving normally.",
+    "reason": "Connectivity checks are passing.",
+    "grafanaUrl": "https://grafana.example.com/d/network"
+  },
+  "externalActivity": [
+    {
+      "id": "cloud-provider",
+      "label": "Cloud Provider",
+      "status": "warning",
+      "activityLevel": "delayed",
+      "impact": "Some external requests may take longer.",
+      "reason": "The provider reports elevated latency.",
+      "grafanaUrl": "https://grafana.example.com/d/external"
+    }
+  ],
+  "services": [
+    {
+      "id": "api",
+      "name": "Public API",
+      "kind": "service",
+      "group": "edge",
+      "slot": "edge-1-1",
+      "status": "online",
+      "impact": "Requests are being served normally.",
+      "reason": "Health checks are passing.",
+      "cpu": 21,
+      "memory": 38,
+      "grafanaUrl": "https://grafana.example.com/d/api"
+    },
+    {
+      "id": "automation",
+      "name": "Automation",
+      "kind": "container",
+      "group": "homelab",
+      "status": "warning",
+      "impact": "Some scheduled work may run late.",
+      "reason": "The queue is above its normal range.",
+      "cpu": 66,
+      "memory": 58,
+      "grafanaUrl": ""
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "kind": "machine",
+      "group": "storage",
+      "slot": "storage-1-1",
+      "status": "offline",
+      "impact": "Dependent applications are unavailable.",
+      "reason": "The database health check is failing."
+    },
+    {
+      "id": "file-store",
+      "name": "File Store",
+      "kind": "service",
+      "group": "nas",
+      "status": "unknown",
+      "impact": "Storage health cannot currently be confirmed.",
+      "reason": "Telemetry is not current."
+    },
+    {
+      "id": "media-catalog",
+      "name": "Media Catalog",
+      "kind": "container",
+      "group": "media",
+      "status": "online",
+      "impact": "The catalog is available.",
+      "reason": "Recent checks are healthy."
+    },
+    {
+      "id": "webhook-relay",
+      "name": "Webhook Relay",
+      "kind": "service",
+      "group": "external",
+      "status": "online",
+      "impact": "External events are being delivered.",
+      "reason": "Delivery latency is normal."
+    }
+  ]
+}

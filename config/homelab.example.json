@@ -1,0 +1,29 @@
+{
+  "refreshSeconds": 15,
+  "timezone": "UTC",
+  "statusText": "Homelab awareness wall",
+  "labels": { "mainBuilding": "Homelab", "secondaryBuilding": "NAS" },
+  "netdata": {
+    "server": "http://192.0.2.10:19999",
+    "nas": "http://192.0.2.20:19999"
+  },
+  "network": {
+    "host": "server",
+    "interface": "eth0",
+    "note": "Traffic of the main server.",
+    "downloadCapacityMbps": 1000,
+    "uploadCapacityMbps": 200,
+    "internetCheck": { "host": "1.1.1.1", "port": 443 }
+  },
+  "uptimeKuma": { "url": "http://192.0.2.10:3001", "statusPage": "wall", "title": "Uptime Kuma" },
+  "parked": [{ "id": "test-server", "name": "Test Server", "container": "test-server" }],
+  "boats": { "cargo": "backup", "tug": "proxy" },
+  "services": [
+    { "id": "dashboards", "slot": "homelab-1-1", "name": "Dashboards", "container": "grafana", "url": "http://192.0.2.10:3000", "check": "/api/health" },
+    { "id": "media", "slot": "media-1-1", "name": "Media Server", "container": "jellyfin", "url": "http://192.0.2.10:8096", "check": "/health" },
+    { "id": "database", "slot": "storage-1-1", "name": "Database", "container": "postgres" },
+    { "id": "proxy", "slot": "edge-1-1", "name": "Reverse Proxy", "container": "proxy", "url": "http://192.0.2.10:8080" },
+    { "id": "nas", "slot": "nas-1-1", "name": "NAS", "kind": "machine", "machine": true, "host": "nas", "url": "http://192.0.2.20:5000" },
+    { "id": "backup", "slot": "nas-1-2", "name": "Backup", "host": "nas", "container": "backup" }
+  ]
+}

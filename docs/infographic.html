@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>PixStatus infographic</title>
+<style>
+@font-face{font-family:Jersey;src:url(../public/fonts/jersey-15-latin.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;background:#07121c;color:#c3d3de;font:24px/1.4 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.n,.big{font-family:Jersey;font-weight:400;color:#fff;line-height:1}
+header{padding:56px 70px 38px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-size:124px}header p{font-size:31px;color:#fff;text-align:right;line-height:1.3}
+.hero{position:relative;height:900px;background:url(screens/day.png)}
+.n{position:absolute;width:50px;height:50px;background:#ffd24f;color:#07121c;font-size:38px;display:grid;place-items:center;box-shadow:0 0 0 4px #07121c}
+section{padding:64px 70px 0}h2{font-size:62px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
+.shot{position:relative;height:270px;background-repeat:no-repeat;overflow:hidden;image-rendering:pixelated}
+.shot .n{left:0;top:0;box-shadow:none}
+h3{font-size:40px;margin:18px 0 6px}.grid p{font-size:23px}
+.key{display:flex;gap:52px;margin-top:44px;padding-top:30px;border-top:3px solid #21394b;color:#fff}
+.key i{display:inline-block;width:26px;height:26px;margin-right:14px;vertical-align:-4px}
+.flow{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center}
+.flow>div{background:#10222f;padding:28px 30px;height:214px}.flow h3{margin-top:0;color:#79d1ff}
+.flow b{font:400 64px Jersey;color:#ffd24f;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-bottom:64px}
+.big{font-size:78px;color:#61dfa0}
+</style>
+<header><h1>PixStatus</h1><p>Your homelab as a living pixel-art harbor.<br>One look tells you if everything is fine.</p></header>
+<div class="hero">
+<span class="n" style="left:235px;top:330px">1</span><span class="n" style="left:890px;top:590px">2</span><span class="n" style="left:1010px;top:135px">3</span>
+<span class="n" style="left:1290px;top:560px">4</span><span class="n" style="left:1350px;top:715px">5</span><span class="n" style="left:600px;top:22px">6</span>
+</div>
+<section><h2>How to read the harbor</h2><div class="grid">
+<div><div class="shot" style="background-image:url(screens/day.png);background-position:0 -285px"><span class="n">1</span></div><h3>Cargo ship</h3><p>Red on deck means switched off on purpose, never an alert. The ship and the tug also show the activity of two services you choose.</p></div>
+<div><div class="shot" style="background-image:url(screens/incident.png);background-position:-560px -385px"><span class="n">2</span></div><h3>Containers in the yard</h3><p>Each half is one service, up to 24. Its colour is its health. Red here is a failure.</p></div>
+<div><div class="shot" style="background-image:url(screens/night.png);background-position:-880px -190px"><span class="n">3</span></div><h3>Buildings</h3><p>The big one is the homelab, the small one is the NAS. Night falls with your local time.</p></div>
+<div><div class="shot" style="background-image:url(screens/busy-traffic.png);background-position:-1130px -416px"><span class="n">4</span></div><h3>Highway</h3><p>Traffic of one server, not of the whole house. More bandwidth brings more cars, then vans and trucks.</p></div>
+<div><div class="shot" style="background-image:url(screens/site-down.png);background-size:3200px;background-position:-2720px -1345px"><span class="n">5</span></div><h3>Billboard</h3><p>Takes turns between the network and up to 3 websites. It stays on a website that is down.</p></div>
+<div><div class="shot" style="background-image:url(screens/incident.png);background-size:2400px;background-position:-372px 0"><span class="n">6</span></div><h3>Headline</h3><p>The most serious problem, in plain words. Hover for details; click to keep them open, with a link to the service.</p></div>
+</div>
+<div class="key"><span><i style="background:#28d979"></i>Healthy</span><span><i style="background:#ffd24f"></i>Warning</span><span><i style="background:#ff5151"></i>Offline</span><span><i style="background:#7a8490"></i>Unknown</span></div></section>
+<section><h2>How it works</h2><div class="flow">
+<div><h3>It reads</h3><p>Netdata, the address of each service, and one public Uptime Kuma page.</p></div><b>&gt;</b>
+<div><h3>It decides</h3><p>Every 15 seconds. One missed answer is ignored, more are a warning, three minutes is offline.</p></div><b>&gt;</b>
+<div><h3>It shows</h3><p>The page updates every 30 seconds. The browser of your screen draws it.</p></div></div></section>
+<section><h2>Small and read-only</h2><div class="facts">
+<div><div class="big">1</div>container to install</div><div><div class="big">~100 MB</div>of server memory, browser not included</div><div><div class="big">0</div>passwords needed</div><div><div class="big">0</div>access to Docker</div></div></section>
+</html>

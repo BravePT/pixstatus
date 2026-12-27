@@ -1,0 +1,15 @@
+{
+  "configVersion": 1,
+  "app": {
+    "name": "My PixStatus",
+    "statusText": "Infrastructure awareness"
+  },
+  "services": [
+    {
+      "id": "core-service",
+      "name": "Core Service",
+      "group": "homelab",
+      "status": "online"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "pixstatus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your homelab as a living pixel-art harbor.",
+  "license": "AGPL-3.0-only",
+  "author": "BravePT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "start": "node server/main.ts",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -b",
+    "build:demo": "tsc -b && vite build --mode demo --base ./ --outDir dist-demo"
+  },
+  "dependencies": {
+    "ajv": "^8.21.0",
+    "pixi.js": "^8.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.0",
+    "vite": "^7.3.8"
+  }
+}

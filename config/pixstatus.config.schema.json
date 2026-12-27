@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pixstatus.example/schema/pixstatus.config.schema.json",
+  "title": "PixStatus runtime configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["services"],
+  "properties": {
+    "configVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "PixStatus configuration contract version. Omission is accepted as legacy version 1."
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "statusText": { "type": "string", "minLength": 1 },
+        "timezone": { "type": "string", "minLength": 1 },
+        "refreshIntervalSeconds": { "type": "integer", "minimum": 10 },
+        "demo": { "type": "boolean", "description": "Marks made-up data. The page then shows a Demo badge and uses the time zone of the browser." }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["auto", "dawn", "day", "sunset", "night"] },
+        "scene": { "const": "harbor" }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mainBuilding": { "type": "string", "minLength": 1 },
+        "secondaryBuilding": { "type": "string", "minLength": 1 },
+        "portName": { "type": "string", "minLength": 1 },
+        "networkRoad": { "type": "string", "minLength": 1 },
+        "gateway": { "type": "string", "minLength": 1 }
+      }
+    },
+    "network": { "$ref": "#/$defs/network" },
+    "externalActivity": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/externalActivity" }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": { "$ref": "#/$defs/service" }
+    },
+    "parked": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "Containers that are switched off on purpose. They ride on the cargo ship and never raise an alert.",
+      "items": { "$ref": "#/$defs/parked" }
+    },
+    "billboard": { "$ref": "#/$defs/billboard" }
+  },
+  "$defs": {
+    "status": {
+      "enum": ["online", "warning", "offline", "unknown"]
+    },
+    "optionalUrl": {
+      "type": "string"
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "downloadMbps": { "type": "number", "minimum": 0 },
+        "uploadMbps": { "type": "number", "minimum": 0 },
+        "downloadCapacityMbps": { "type": "number", "exclusiveMinimum": 0 },
+        "uploadCapacityMbps": { "type": "number", "exclusiveMinimum": 0 },
+        "trafficLevel": { "enum": ["calm", "normal", "busy", "congested"] },
+        "impact": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "grafanaUrl": { "$ref": "#/$defs/optionalUrl" }
+      }
+    },
+    "parked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "billboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["monitors"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "$ref": "#/$defs/optionalUrl" },
+        "monitors": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "status"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "status": { "$ref": "#/$defs/status" },
+              "pingMs": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "externalActivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "status", "activityLevel"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "label": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/status" },
+        "activityLevel": { "enum": ["calm", "active", "delayed"] },
+        "impact": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "grafanaUrl": { "$ref": "#/$defs/optionalUrl" }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "group", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["service", "container", "machine"] },
+        "group": { "enum": ["homelab", "media", "nas", "storage", "edge", "external"] },
+        "slot": {
+          "enum": [
+            "homelab-1-1", "homelab-1-2", "homelab-1-3", "homelab-2-1",
+            "homelab-2-2", "homelab-2-3", "homelab-3-1", "homelab-3-2",
+            "media-1-1", "media-1-2",
+            "nas-1-1", "nas-1-2", "nas-2-1", "nas-2-2",
+            "storage-1-1", "storage-1-2",
+            "edge-1-1", "edge-1-2", "edge-1-3", "edge-2-1", "edge-2-2", "edge-2-3",
+            "external-1-1", "external-2-1"
+          ]
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "impact": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "cpu": { "type": "number", "minimum": 0, "maximum": 100 },
+        "memory": { "type": "number", "minimum": 0, "maximum": 100 },
+        "grafanaUrl": { "$ref": "#/$defs/optionalUrl" }
+      }
+    }
+  },
+  "x-pixstatus-contract": {
+    "supportedConfigVersion": 1,
+    "supportedGroups": ["homelab", "media", "nas", "storage", "edge", "external"],
+    "groupCapacities": {
+      "homelab": 8,
+      "media": 2,
+      "nas": 4,
+      "storage": 2,
+      "edge": 6,
+      "external": 2
+    },
+    "canonicalSlotIds": [
+      "homelab-1-1", "homelab-1-2", "homelab-1-3", "homelab-2-1",
+      "homelab-2-2", "homelab-2-3", "homelab-3-1", "homelab-3-2",
+      "media-1-1", "media-1-2",
+      "nas-1-1", "nas-1-2", "nas-2-1", "nas-2-2",
+      "storage-1-1", "storage-1-2",
+      "edge-1-1", "edge-1-2", "edge-1-3", "edge-2-1", "edge-2-2", "edge-2-3",
+      "external-1-1", "external-2-1"
+    ]
+  }
+}
