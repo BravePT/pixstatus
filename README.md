@@ -167,7 +167,7 @@ The code was written with OpenAI Codex and Claude Code. BravePT directed the wor
 
 ## License
 
-Copyright (C) 2026 BravePT
+Copyright (C) BravePT
 
 PixStatus is free software under the [GNU Affero General Public License, version 3](LICENSE). Modified versions offered over a network must make their corresponding source code available under the same license.
 
