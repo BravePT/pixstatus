@@ -2,6 +2,8 @@
 
 **Your homelab as a living pixel-art harbor.** One look tells you if everything is fine.
 
+**[Open the online demo](https://bravept.github.io/pixstatus/)**
+
 ![The harbor in motion: a container turns red when the database goes offline](docs/harbor.gif)
 
 PixStatus is a status wall for a screen you leave on. It has no charts, tables or logs. Services are containers in the yard, network traffic is cars on the highway, and trouble is a container that turns red. When you need to know *why*, open Grafana. PixStatus tells you *when* to.
